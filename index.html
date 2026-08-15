@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grilluxe | Luxus-Outdoorküchen aus Edelstahl mit Lieferung und Montage</title>
+<meta name="description" content="Individuell gefertigte Outdoorküchen aus Edelstahl mit elektrischem Schiebetor, LED-Beleuchtung und TV-Vorbereitung. Persönliche Beratung, Lieferung und Montage durch Grilluxe.">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-white.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Premium-Farbsystem: Anthrazit + Edelstahl */
+  --bg:#0E0F10;
+  --bg-soft:#151719;
+  --bg-card:#1B1D1F;
+  --line:rgba(255,255,255,.12);
+  --text:#F4F4F2;
+  --text-dim:#8D9397;
+  --silver:#C5C9CC;
+  --text-soft:#D6D9DA;
+  --titanium:#5F6468;
+  --steel-grad:linear-gradient(135deg,#D4D7D9 0%,#9EA4A8 45%,#747A7E 100%);
+  --steel-grad-hover:linear-gradient(135deg,#E3E5E7 0%,#AFB5B9 45%,#83898D 100%);
+  --on-steel:#141517;
+  --accent:#C5C9CC;
+  --accent-soft:rgba(255,255,255,.08);
+  --radius:14px;
+  --head:'Sora',sans-serif;
+  --body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15}
+h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:16px}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);margin-bottom:14px}
+.lead{color:var(--text-dim);max-width:640px;font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:.95rem;padding:15px 28px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:all .25s ease;white-space:nowrap}
+.btn-primary{background:var(--steel-grad);color:var(--on-steel);border-color:rgba(255,255,255,.25)}
+.btn-primary:hover{background:var(--steel-grad-hover);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:active{transform:scale(.98)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* Scroll-Reveal (nur bei aktivierter Bewegung) */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .hero-inner > *{animation:heroIn .9s cubic-bezier(.16,1,.3,1) both}
+  .hero-inner > *:nth-child(2){animation-delay:.08s}
+  .hero-inner > *:nth-child(3){animation-delay:.16s}
+  .hero-inner > *:nth-child(4){animation-delay:.24s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(14,15,16,.92);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto}
+.nav-links{display:flex;gap:30px;font-size:.92rem;font-weight:600;color:var(--text-dim)}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.nav-phone{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:var(--silver)}
+.nav-phone:hover{color:#fff}
+.nav-cta .btn{padding:11px 22px;font-size:.88rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:76px 0 0 0;background:var(--bg);z-index:49;padding:32px 24px;flex-direction:column;gap:8px}
+body:has(.mobile-menu.open) header{background:var(--bg)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--head);font-size:1.25rem;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:24px;justify-content:center}
+
+/* Hero */
+.hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;padding:0}
+.hero-bg{position:absolute;inset:0;background:url('assets/img/ATP07841-scaled.jpg') center/cover no-repeat}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,16,.72) 0%,rgba(14,15,16,.3) 55%,rgba(14,15,16,.1) 100%),linear-gradient(180deg,rgba(14,15,16,.5) 0%,rgba(14,15,16,.1) 40%,rgba(14,15,16,.94) 100%)}
+.hero-inner{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:120px 24px 90px}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);max-width:900px;margin-bottom:20px}
+.hero p{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--text-soft);max-width:600px;margin-bottom:34px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+/* Trust-Leiste (unter dem Hero) */
+.trust{padding:0;background:var(--bg-soft);border-block:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 24px}
+.trust .cell{padding:28px 26px 28px 0;border-left:1px solid var(--line);padding-left:26px}
+.trust .cell:first-child{border-left:none;padding-left:0}
+.trust strong{display:block;font-family:var(--head);font-size:.98rem;margin-bottom:3px}
+.trust small{color:var(--text-dim);font-size:.84rem}
+
+/* Intro */
+.intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.intro-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/4.6}
+.intro-img img{width:100%;height:100%;object-fit:cover}
+
+/* Leistungen: nummerierte Zeilen statt Karten */
+.services{background:var(--bg-soft);border-block:1px solid var(--line)}
+.svc-rows{margin-top:48px;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:16px 48px;padding:32px 0;border-bottom:1px solid var(--line)}
+.svc-row .num{font-family:var(--head);font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.15em;display:block;margin-bottom:8px}
+.svc-row h3{font-size:1.25rem}
+.svc-row p{color:var(--text-dim);font-size:.98rem;max-width:56ch}
+
+/* Produkte */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:40px 0 32px}
+.tab{font-family:var(--head);font-weight:600;font-size:.9rem;padding:10px 22px;border-radius:999px;border:1px solid var(--line);color:var(--text-dim);cursor:pointer;background:none;transition:.25s}
+.tab:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.tab.active{background:var(--text);color:var(--on-steel);border-color:var(--text)}
+.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s;display:none}
+.product.show{display:block}
+.product:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+.product .ph{aspect-ratio:16/10;overflow:hidden}
+.product .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.product:hover .ph img{transform:scale(1.05)}
+.product .pb{padding:20px 22px}
+.product .cat{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.product h3{font-size:1.15rem;margin:6px 0 12px}
+.product .more{font-size:.88rem;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+.badge-soon{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:4px 10px;margin-top:4px}
+
+/* Feature Port XXL */
+.feature{background:var(--bg-soft);border-block:1px solid var(--line)}
+.feature-top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:72px}
+.feature-img{border-radius:var(--radius);overflow:hidden}
+.check-list li{display:flex;gap:12px;padding:9px 0;color:var(--text-soft);font-size:.98rem}
+.check-list svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--accent)}
+/* Spec-Panel: ein Rahmen, drei Spalten */
+.spec-band{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-card)}
+.spec{padding:30px;border-left:1px solid var(--line)}
+.spec:first-child{border-left:none}
+.spec h3{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;color:var(--silver)}
+.spec p,.spec li{color:var(--text-dim);font-size:.93rem}
+.spec ul li{padding:3px 0}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.gallery a{border-radius:var(--radius);overflow:hidden;display:block;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery a:hover img{transform:scale(1.04)}
+
+/* Ablauf: offene Schritte ohne Kartenrahmen */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px}
+.step{border-top:1px solid var(--line);padding-top:26px}
+.step .n{font-family:var(--head);font-size:2.6rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);margin-bottom:14px}
+.step h3{font-size:1.15rem;margin-bottom:10px}
+.step p{color:var(--text-dim);font-size:.95rem}
+.step .btn{margin-top:18px;padding:10px 20px;font-size:.85rem}
+
+/* Referenzen */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.quote{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.quote p{font-size:1.05rem;color:var(--text-soft);margin-bottom:20px}
+.quote footer{font-size:.9rem;color:var(--text-dim)}
+.quote footer strong{color:var(--silver)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--head);font-weight:600;font-size:1.05rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';font-size:1.5rem;font-weight:400;color:var(--text-dim);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--text-dim);max-width:760px}
+.faq-list{margin-top:32px;border-top:1px solid var(--line)}
+
+/* Kontakt */
+.contact{background:var(--bg-soft);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.c-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.c-item svg{width:22px;height:22px;flex:none;margin-top:4px;color:var(--accent)}
+.c-item strong{display:block;font-family:var(--head);font-size:.98rem}
+.c-item a,.c-item span{color:var(--text-dim);font-size:.95rem}
+.c-item a:hover{color:#fff}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-dim);transition:.25s}
+.socials a:hover{color:#fff;border-color:#fff}
+.socials svg{width:19px;height:19px}
+form{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--silver);margin:18px 0 7px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--body);font-size:.96rem;padding:13px 15px;transition:border-color .2s}
+input::placeholder,textarea::placeholder{color:var(--text-dim)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{resize:vertical;min-height:110px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:20px 0 26px;font-size:.84rem;color:var(--text-dim)}
+.consent input{width:auto;margin-top:3px}
+.consent a{text-decoration:underline}
+form .btn{width:100%;justify-content:center}
+.form-note{font-size:.82rem;color:var(--text-dim);margin-top:14px;text-align:center}
+
+/* Footer */
+footer.site{border-top:1px solid var(--line);padding:48px 0;background:var(--bg)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot img{height:38px}
+.foot-links{display:flex;gap:24px;font-size:.88rem;color:var(--text-dim);flex-wrap:wrap}
+.foot-links a:hover{color:#fff}
+.copy{font-size:.82rem;color:var(--text-dim)}
+
+/* Sticky mobile CTA */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:48;background:rgba(14,15,16,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr;gap:10px}
+.sticky-cta .btn{justify-content:center;padding:13px 10px;font-size:.9rem}
+
+@media (max-width:1024px){
+  .grid-products{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:36px}
+  .spec-band{grid-template-columns:1fr}
+  .spec{border-left:none;border-top:1px solid var(--line)}
+  .spec:first-child{border-top:none}
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  .trust .cell{padding:22px 20px 22px 0}
+  .trust .cell:nth-child(odd){border-left:none;padding-left:0}
+  .trust .cell:nth-child(even){padding-left:20px}
+  .trust .cell:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:820px){
+  section{padding:64px 0}
+  .nav-links,.nav-cta .btn-primary{display:none}
+  .burger{display:block}
+  .intro .wrap,.feature-top,.contact .wrap,.quotes{grid-template-columns:1fr;gap:40px}
+  .intro-img{aspect-ratio:4/3;order:-1}
+  .svc-row{grid-template-columns:1fr;gap:8px}
+  .sticky-cta{display:grid}
+  body{padding-bottom:74px}
+}
+@media (max-width:560px){
+  .grid-products,.steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .f-row{grid-template-columns:1fr}
+  .nav-phone span{display:none}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .trust .wrap{grid-template-columns:1fr}
+  .trust .cell{border-left:none;padding-left:0}
+  .trust .cell:nth-child(even){padding-left:0}
+  .trust .cell:nth-child(n+2){border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<div id="top-sentinel" aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Grilluxe Startseite">
+      <img src="assets/img/logo-white.svg" alt="grilluxe">
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#produkte">Produkte</a>
+      <a href="#portxxl">Ausstattung</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://grilluxe.de/konfigurator/">Konfigurator</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+491624939156">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0162&nbsp;4939156</span>
+      </a>
+      <a class="btn btn-primary" href="#kontakt">Beratung anfragen</a>
+      <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#produkte">Produkte</a>
+  <a href="#portxxl">Ausstattung</a>
+  <a href="#ablauf">Ablauf</a>
+  <a href="#faq">FAQ</a>
+  <a href="https://grilluxe.de/konfigurator/">Konfigurator</a>
+  <a class="btn btn-primary" href="#kontakt">Beratung anfragen</a>
+</div>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <span class="kicker">Luxus-Outdoorküchen aus Edelstahl</span>
+    <h1>Die Outdoorküche, die Ihren Garten verwandelt.</h1>
+    <p>Individuell gefertigte Außenküchen mit elektrischem Schiebetor, LED-Licht und kompletter Ausstattung. Geplant, geliefert und montiert von Grilluxe.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#kontakt">Beratung anfragen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#produkte">Produkte ansehen</a>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="cell"><strong>Edelstahl AISI 304</strong><small>Rostfrei und witterungsbeständig</small></div>
+    <div class="cell"><strong>Individuelle Fertigung</strong><small>Farben, Fronten und Ausstattung nach Wunsch</small></div>
+    <div class="cell"><strong>Lieferung &amp; Montage</strong><small>Durch unser eigenes Team</small></div>
+    <div class="cell"><strong>Persönliche Beratung</strong><small>Von der Planung bis zur ersten Grillparty</small></div>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Alles, was Sie draußen brauchen, in einer Box</h2>
+      <p class="lead" style="margin-bottom:18px">Grill, Kühlschrank, Spüle, Stauraum und auf Wunsch Fernseher und Soundsystem: Unsere Outdoorküchen vereinen alles, was Sie zum Kochen und Genießen im Freien brauchen.</p>
+      <p class="lead" style="margin-bottom:18px">Nach dem Grillabend schließen Sie die Küche einfach per Fernbedienung. Kein Abdecken, kein Wegräumen: Geschlossen wirkt sie wie ein minimalistisches Designobjekt und ist zugleich vor jedem Wetter geschützt.</p>
+      <p class="lead">Wir beraten Sie persönlich und begleiten Ihr Projekt von der Planung über die Lieferung bis zur fertigen Montage.</p>
+    </div>
+    <div class="intro-img reveal"><img src="assets/img/Grilluxe-13-scaled.jpg" alt="Grilluxe Outdoorküche mit Gasgrill und LED-Beleuchtung" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="services" id="leistungen">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Alles aus einer Hand</h2>
+      <p class="lead">Vom ersten Gespräch bis zur einsatzbereiten Küche in Ihrem Garten: Sie haben bei uns einen festen Ansprechpartner.</p>
+    </div>
+    <div class="svc-rows">
+      <div class="svc-row reveal">
+        <div><span class="num">01</span><h3>Beratung &amp; Planung</h3></div>
+        <p>Wir besprechen Ihr Projekt persönlich, klären Platz, Anschlüsse und Wünsche und finden das passende Modell für Ihren Garten oder Ihre Terrasse.</p>
+      </div>
+      <div class="svc-row reveal">
+        <div><span class="num">02</span><h3>Individuelle Konfiguration</h3></div>
+        <p>Gehäusefarbe, Schrankfronten, Arbeitsplatte, TV- und Audio-Vorbereitung: Jede Küche wird individuell für Sie gefertigt, kein Produkt von der Stange.</p>
+      </div>
+      <div class="svc-row reveal">
+        <div><span class="num">03</span><h3>Lieferung &amp; Montage</h3></div>
+        <p>Wir liefern Ihre Küche selbst aus und montieren sie vor Ort. Abends grillen Sie bereits, ohne Handwerker-Koordination auf Ihrer Seite.</p>
+      </div>
+      <div class="svc-row reveal">
+        <div><span class="num">04</span><h3>Betreuung nach dem Kauf</h3></div>
+        <p>Auch nach der Montage bleiben wir erreichbar, bei Fragen zur Bedienung, Pflege oder Erweiterung Ihrer Außenküche.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produkte">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Unsere Modelle</h2>
+      <p class="lead">Alle Modelle in Edelstahl-Ausführung, individuell konfigurierbar. Über die Detailseiten gelangen Sie zu allen Informationen und zum Konfigurator.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-cat="all">Alle</button>
+      <button class="tab" data-cat="kueche">Outdoorküchen</button>
+      <button class="tab" data-cat="grill">Gasgrills</button>
+      <button class="tab" data-cat="soon">Blumengefäße</button>
+    </div>
+    <div class="grid-products reveal">
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/port-xxl/">
+        <div class="ph"><img src="assets/img/outdoorkitchen_96.jpg" alt="Outdoorküche Port XXL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Port XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/port-xl/">
+        <div class="ph"><img src="assets/img/port-xl-1-1024x576-1.jpg" alt="Outdoorküche Port XL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Port XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/rulla-xxl/">
+        <div class="ph"><img src="assets/img/unnamed.jpg" alt="Outdoorküche Rulla XXL mit Rollladen" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Rulla XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/rulla-xl/">
+        <div class="ph"><img src="assets/img/rulla-xl-6-1024x576-1.jpg" alt="Outdoorküche Rulla XL mit Rollladen" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Rulla XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/saar-xxl/">
+        <div class="ph"><img src="assets/img/saar-xxl-1-800x450-1.jpeg" alt="Offene Outdoorküche Saar XXL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Saar XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/saar-xl/">
+        <div class="ph"><img src="assets/img/saar-xl-.jpeg" alt="Offene Outdoorküche Saar XL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Saar XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/sein-xxl/">
+        <div class="ph"><img src="assets/img/sein-xxl-3-800x450-2.jpeg" alt="Offene Outdoorküche Sein XXL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Sein XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="kueche" href="https://grilluxe.de/sein-xl/">
+        <div class="ph"><img src="assets/img/sein-xl-4-1536x864-1.jpeg" alt="Offene Outdoorküche Sein XL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Outdoorküche</span><h3>Sein XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="grill" href="https://grilluxe.de/mobii-xxl/">
+        <div class="ph"><img src="assets/img/mobii-xxl-800x450-1.jpeg" alt="Gasgrill Mobii XXL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Gasgrill</span><h3>Mobii XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="grill" href="https://grilluxe.de/mobii-xl/">
+        <div class="ph"><img src="assets/img/mobii-xl-800x450-1.jpeg" alt="Gasgrill Mobii XL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Gasgrill</span><h3>Mobii XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="grill" href="https://grilluxe.de/parvi-xxl/">
+        <div class="ph"><img src="assets/img/parvi-xxl-800x450-1.jpeg" alt="Gasgrill Parvi XXL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Gasgrill</span><h3>Parvi XXL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <a class="product show" data-cat="grill" href="https://grilluxe.de/parvi-xl/">
+        <div class="ph"><img src="assets/img/parvi-xl-800x450-1.jpeg" alt="Gasgrill Parvi XL" loading="lazy"></div>
+        <div class="pb"><span class="cat">Gasgrill</span><h3>Parvi XL</h3><span class="more">Details ansehen →</span></div>
+      </a>
+      <div class="product" data-cat="soon" style="pointer-events:none">
+        <div class="ph" style="display:flex;align-items:center;justify-content:center;background:var(--bg-soft)">
+          <img src="assets/img/logo-white.svg" alt="" style="width:90px;opacity:.25">
+        </div>
+        <div class="pb"><span class="cat">Blumengefäße</span><h3>Neue Kollektion</h3><span class="badge-soon">Bald verfügbar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="portxxl">
+  <div class="wrap">
+    <div class="feature-top">
+      <div class="reveal">
+        <span class="kicker">Unser Bestseller</span>
+        <h2>Port XXL: alles in einer Box</h2>
+        <p class="lead" style="margin-bottom:24px">Auf den ersten Blick ein elegantes Designobjekt. Per Knopfdruck öffnet sich das Schiebetor, das LED-Licht geht an, und dahinter steht eine voll ausgestattete Küche.</p>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Gasgrill, Spüle, Kühlschrank und Stauraum in einem Element</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Elektrisches Schiebetor mit Fernbedienung, geöffnet dient es als Überdachung</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>LED-Beleuchtung, steuerbar per Fernbedienung und App</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Vorbereitung für TV- und Audiosystem möglich</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Grillen bei jedem Wetter, auch bei Regen</li>
+        </ul>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
+          <a class="btn btn-primary" href="https://grilluxe.de/konfigurator/">Zum Konfigurator</a>
+          <a class="btn btn-ghost" href="#kontakt">Beratung anfragen</a>
+        </div>
+      </div>
+      <div class="feature-img reveal"><img src="assets/img/ZYG-24-scaled.jpg" alt="Port XXL Innenausstattung mit Gasgrill, TV und Soundsystem" loading="lazy"></div>
+    </div>
+    <div class="spec-band reveal">
+      <div class="spec">
+        <h3>Abmessungen</h3>
+        <p>366 × 234 × 98 cm (Breite × Höhe × Tiefe)</p>
+        <p style="margin-top:10px">Gehäuse aus Aluminium-Verbundplatten, Grill, Schränke und Spüle aus Edelstahl AISI&nbsp;304. Arbeitsplatte aus Stein oder Konglomerat, Fronten aus Stein, Glas oder Aluminiumverbund.</p>
+      </div>
+      <div class="spec">
+        <h3>Witterungsbeständig</h3>
+        <ul>
+          <li>Regen und Feuchtigkeit</li>
+          <li>Rost</li>
+          <li>UV-Strahlung</li>
+          <li>Hohe Temperaturen</li>
+          <li>Moos und Algen</li>
+          <li>Meersalz</li>
+        </ul>
+      </div>
+      <div class="spec">
+        <h3>Optionen</h3>
+        <ul>
+          <li>TV- und Audio-Vorbereitung</li>
+          <li>Wood-Line: Platten in Holzoptik, schwarz matt</li>
+          <li>Mirror-Line: Tor in Spiegeloptik</li>
+          <li>Freie Wahl von Gehäusefarbe, Fronten und Arbeitsplatte</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <a href="assets/img/ATP07873-scaled.jpg"><img src="assets/img/ATP07873-scaled.jpg" alt="Grilluxe Outdoorküche" loading="lazy"></a>
+      <a href="assets/img/POG-13-scaled.jpg"><img src="assets/img/POG-13-scaled.jpg" alt="Geschlossene Outdoorküche unter Pergola" loading="lazy"></a>
+      <a href="assets/img/ATP08262-scaled.jpg"><img src="assets/img/ATP08262-scaled.jpg" alt="Grilluxe Outdoorküche im Garten" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>In drei Schritten zur eigenen Outdoorküche</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <h3>Online konfigurieren</h3>
+        <p>Stellen Sie Ihre Wunschküche im Konfigurator zusammen: Farben, Fronten, Arbeitsplatte und Ausstattung. Lieber direkt sprechen? Dann starten Sie mit Schritt 2.</p>
+        <a class="btn btn-ghost" href="https://grilluxe.de/konfigurator/">Zum Konfigurator</a>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <h3>Persönliche Beratung</h3>
+        <p>Wir melden uns telefonisch, besprechen Ihr Projekt und unterstützen bei Design, Fundament und Anschlüssen. Auf Wunsch vermitteln wir eine Besichtigung in Ihrer Nähe.</p>
+        <a class="btn btn-ghost" href="#kontakt">Beratung anfragen</a>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <h3>Lieferung &amp; Montage</h3>
+        <p>Nach Ihrer Bestellung wird die Küche individuell gefertigt. Wir liefern sie selbst aus und montieren sie vor Ort. Am selben Abend können Sie grillen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Was unsere Kunden sagen</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <p>„Ich bin absolut begeistert! Die Outdoorküche überzeugt durch hochwertige Materialien und ein modernes Design. Ein echter Hingucker in meinem Garten!"</p>
+        <footer><strong>Moritz Reuter</strong></footer>
+      </div>
+      <div class="quote reveal">
+        <p>„Blitzschnelle Lieferung! Schon vier Stunden nach der Ankunft lief der Grill auf Hochtouren. Das Sonos-Soundsystem ließ sich problemlos integrieren. Danke an Filip Maciag und sein Team."</p>
+        <footer><strong>Bartosz Wrzesinski</strong>, CEO, Tefra House</footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Wie lange dauert es bis zur fertigen Küche?</summary>
+        <p>Jede Küche wird individuell gefertigt. Die Produktionszeit beträgt in der Regel 6 bis 8 Wochen. Etwa ein bis zwei Wochen vor Fertigstellung stimmen wir mit Ihnen den Liefer- und Montagetermin ab.</p>
+      </details>
+      <details>
+        <summary>Wie läuft die Montage ab?</summary>
+        <p>Die Küche kommt weitgehend vormontiert bei Ihnen an. Unser Team positioniert, richtet aus und verankert sie fest auf dem vorbereiteten Fundament, in der Regel an einem Tag. Für das Fundament erhalten Sie vorab eine Skizze mit allen Vorgaben; auf Wunsch stimmen wir uns direkt mit Ihrem Gartenbauer ab.</p>
+      </details>
+      <details>
+        <summary>Kann ich die Küche individuell gestalten?</summary>
+        <p>Ja. Gehäusefarbe, Schrankfronten, Arbeitsplatte sowie TV- und Audio-Vorbereitung wählen Sie frei. Auch Sonderwünsche zur Ausstattung besprechen wir gern persönlich, vieles ist möglich.</p>
+      </details>
+      <details>
+        <summary>Hält die Küche jedem Wetter stand?</summary>
+        <p>Ja. Grill, Spüle und Schränke bestehen aus Edelstahl AISI 304, das Gehäuse aus witterungsbeständigen Aluminium-Verbundplatten. Die Küche bleibt das ganze Jahr draußen, ohne Abdeckung: beständig gegen Regen, UV-Strahlung, Rost und Frost.</p>
+      </details>
+      <details>
+        <summary>Wo kann ich eine Küche besichtigen?</summary>
+        <p>Wir sitzen in Wuppertal und vermitteln nach Möglichkeit Besichtigungen bei Referenzkunden in Ihrer Nähe. Sprechen Sie uns einfach an.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Kontakt</span>
+      <h2>Sprechen wir über Ihr Projekt</h2>
+      <p class="lead" style="margin-bottom:20px">Sie möchten mehr über unsere Küchen erfahren oder haben Fragen zu Ihrem Garten? Rufen Sie an oder schreiben Sie uns. Wir melden uns zeitnah zurück.</p>
+      <div class="c-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><strong>Telefon</strong><a href="tel:+491624939156">+49 162 4939156</a></div>
+      </div>
+      <div class="c-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <div><strong>E-Mail</strong><a href="mailto:info@grilluxe.de">info@grilluxe.de</a></div>
+      </div>
+      <div class="c-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><strong>Standort</strong><span>Grilluxe · Filip Maciag<br>Stahlsberg 68, 42279 Wuppertal</span></div>
+      </div>
+      <div class="c-item" style="border-bottom:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><strong>Ansprechpartner</strong><span>Filip Maciag, Inhaber. Sie sprechen direkt mit dem Chef.</span></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/grilluxe.de/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61573865076220" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.pinterest.com/" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 20l4-9m-1.5-2.5A3.5 3.5 0 1 1 14 12"/></svg></a>
+      </div>
+    </div>
+    <form id="contactForm" class="reveal">
+      <h3 style="font-size:1.3rem;margin-bottom:4px">Beratung anfragen</h3>
+      <p style="color:var(--text-dim);font-size:.92rem">Unverbindlich und kostenlos. Wir melden uns innerhalb eines Werktags.</p>
+      <div class="f-row">
+        <div><label for="name">Name*</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="email">E-Mail*</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="f-row">
+        <div><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="pref">Wie dürfen wir Sie kontaktieren?</label>
+          <select id="pref" name="pref"><option>Per Telefon</option><option>Per E-Mail</option></select>
+        </div>
+      </div>
+      <label for="time">Wann erreichen wir Sie am besten?</label>
+      <input id="time" name="time" placeholder="z.&#8201;B. werktags ab 17 Uhr">
+      <label for="msg">Ihr Projekt</label>
+      <textarea id="msg" name="msg" placeholder="Erzählen Sie uns kurz von Ihren Wünschen: Modell, Garten, Zeitplan. So können wir das Gespräch besser vorbereiten."></textarea>
+      <div class="consent">
+        <input type="checkbox" id="consent" required>
+        <label for="consent" style="margin:0;font-weight:500;letter-spacing:0;color:var(--text-dim)">Ich habe die <a href="https://grilluxe.de/datenschutz/">Datenschutzerklärung</a> gelesen und akzeptiere sie.*</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Anfrage senden</button>
+      <p class="form-note">Oder direkt anrufen: <a href="tel:+491624939156" style="color:var(--silver);font-weight:700">+49 162 4939156</a></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap foot">
+    <a href="#" aria-label="Nach oben"><img src="assets/img/logo-white.svg" alt="Grilluxe Logo"></a>
+    <nav class="foot-links">
+      <a href="https://grilluxe.de/impressum/">Impressum</a>
+      <a href="https://grilluxe.de/datenschutz/">Datenschutz</a>
+      <a href="https://grilluxe.de/agb/">AGB</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <span class="copy">© 2025 Grilluxe. Alle Rechte vorbehalten.</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost" href="tel:+491624939156">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Anrufen
+  </a>
+  <a class="btn btn-primary" href="#kontakt">Beratung anfragen</a>
+</div>
+
+<script>
+// Header-Zustand ohne Scroll-Listener: Sentinel am Seitenanfang beobachten
+const header = document.getElementById('header');
+new IntersectionObserver(([e]) => {
+  header.classList.toggle('scrolled', !e.isIntersecting);
+}).observe(document.getElementById('top-sentinel'));
+
+const burger = document.getElementById('burger');
+const menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    document.querySelectorAll('.product').forEach(p => {
+      p.classList.toggle('show', cat === 'all' ? p.dataset.cat !== 'soon' : p.dataset.cat === cat);
+    });
+  });
+});
+
+// Scroll-Reveal, respektiert prefers-reduced-motion (CSS deaktiviert die Startzustände)
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+  });
+}, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const body = `Name: ${v('name')}%0D%0AE-Mail: ${v('email')}%0D%0ATelefon: ${v('phone')}%0D%0AKontakt bevorzugt: ${v('pref')}%0D%0AErreichbar: ${v('time')}%0D%0A%0D%0A${encodeURIComponent(v('msg'))}`;
+  location.href = `mailto:info@grilluxe.de?subject=Beratungsanfrage Outdoorkueche&body=${body}`;
+});
+</script>
+</body>
+</html>
